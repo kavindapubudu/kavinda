@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f5f5f5;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px;
+            text-align: center;
+            cursor: pointer;
+            background: #f5f5f5;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: #e0e0e0;
+        }
+
+        .tab.active {
+            background: white;
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .content {
+            padding: 30px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .file-upload:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .file-upload input[type="file"] {
+            display: none;
+        }
+
+        .preview-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .preview-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .preview-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: contain;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-download {
+            background: #28a745;
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-download:hover {
+            background: #218838;
+        }
+
+        .customer-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid #667eea;
+        }
+
+        .customer-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            color: #333;
+            word-wrap: break-word;
+        }
+
+        .error {
+            color: #dc3545;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .success {
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #28a745;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #6c757d;
+            padding: 40px;
+            font-size: 18px;
+        }
+
+        .id-images {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .id-image-container {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .id-image-container h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .id-image-container img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>LOLC Customer Management System</h1>
+            <p>Manage customer information efficiently</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('add')">Add Customer</button>
+            <button class="tab" onclick="switchTab('view')">View Customer</button>
+        </div>
+
+        <div class="content">
+            <!-- Add Customer Tab -->
+            <div id="addTab" class="tab-content active">
+                <h2 style="margin-bottom: 20px; color: #333;">Add New Customer</h2>
+                <div id="successMessage" style="display: none;" class="success"></div>
+                
+                <form id="customerForm">
+                    <div class="form-group">
+                        <label for="customerId">Customer ID Number *</label>
+                        <input type="text" id="customerId" required placeholder="Enter customer ID number">
+                        <div id="idError" class="error"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerName">Customer Name *</label>
+                        <input type="text" id="customerName" required placeholder="Enter customer name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerAddress">Address *</label>
+                        <textarea id="customerAddress" required placeholder="Enter complete address"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" required placeholder="Enter phone number">
+                    </div>
+
+                    <div class="form-group">
+                        <label>ID Card Front Photo *</label>
+                        <div class="file-upload" onclick="document.getElementById('idFront').click()">
+                            <input type="file" id="idFront" accept="image/*" onchange="previewImage(this, 'frontPreview')">
+                            <p>📷 Click to upload front photo of ID card</p>
+                        </div>
+                        <img id="frontPreview" class="preview-image" style="display: none;">
+                    </div>
+
+                    <div class="form-group">
+                        <label>ID Card Back Photo *</label>
+                        <div class="file-upload" onclick="document.getElementById('idBack').click()">
+                            <input type="file" id="idBack" accept="image/*" onchange="previewImage(this, 'backPreview')">
+                            <p>📷 Click to upload back photo of ID card</p>
+                        </div>
+                        <img id="backPreview" class="preview-image" style="display: none;">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Customer</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetForm()">Clear Form</button>
+                </form>
+            </div>
+
+            <!-- View Customer Tab -->
+            <div id="viewTab" class="tab-content">
+                <h2 style="margin-bottom: 20px; color: #333;">View Customer Details</h2>
+                
+                <div class="form-group">
+                    <label for="searchId">Enter Customer ID Number</label>
+                    <input type="text" id="searchId" placeholder="Enter customer ID to search">
+                </div>
+                <button class="btn btn-primary" onclick="searchCustomer()">Search</button>
+
+                <div id="customerDetails"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let customers = {};
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            
+            if (tab === 'add') {
+                document.querySelector('.tab:first-child').classList.add('active');
+                document.getElementById('addTab').classList.add('active');
+            } else {
+                document.querySelector('.tab:last-child').classList.add('active');
+                document.getElementById('viewTab').classList.add('active');
+            }
+        }
+
+        function previewImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        document.getElementById('customerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const customerId = document.getElementById('customerId').value.trim();
+            const customerName = document.getElementById('customerName').value.trim();
+            const customerAddress = document.getElementById('customerAddress').value.trim();
+            const customerPhone = document.getElementById('customerPhone').value.trim();
+            const idFront = document.getElementById('idFront').files[0];
+            const idBack = document.getElementById('idBack').files[0];
+
+            document.getElementById('idError').textContent = '';
+
+            if (customers[customerId]) {
+                document.getElementById('idError').textContent = 'Customer ID already exists!';
+                return;
+            }
+
+            if (!idFront || !idBack) {
+                alert('Please upload both front and back photos of the ID card');
+                return;
+            }
+
+            const frontReader = new FileReader();
+            const backReader = new FileReader();
+
+            frontReader.onload = function(e) {
+                const frontImage = e.target.result;
+                
+                backReader.onload = function(e) {
+                    const backImage = e.target.result;
+                    
+                    customers[customerId] = {
+                        id: customerId,
+                        name: customerName,
+                        address: customerAddress,
+                        phone: customerPhone,
+                        idFront: frontImage,
+                        idBack: backImage,
+                        dateAdded: new Date().toLocaleString()
+                    };
+
+                    document.getElementById('successMessage').textContent = 
+                        `Customer ${customerName} (ID: ${customerId}) has been added successfully!`;
+                    document.getElementById('successMessage').style.display = 'block';
+
+                    setTimeout(() => {
+                        document.getElementById('successMessage').style.display = 'none';
+                    }, 5000);
+
+                    resetForm();
+                };
+                backReader.readAsDataURL(idBack);
+            };
+            frontReader.readAsDataURL(idFront);
+        });
+
+        function resetForm() {
+            document.getElementById('customerForm').reset();
+            document.getElementById('frontPreview').style.display = 'none';
+            document.getElementById('backPreview').style.display = 'none';
+            document.getElementById('idError').textContent = '';
+        }
+
+        function searchCustomer() {
+            const searchId = document.getElementById('searchId').value.trim();
+            const detailsDiv = document.getElementById('customerDetails');
+
+            if (!searchId) {
+                detailsDiv.innerHTML = '<div class="no-data">Please enter a customer ID</div>';
+                return;
+            }
+
+            const customer = customers[searchId];
+
+            if (!customer) {
+                detailsDiv.innerHTML = '<div class="no-data">No customer found with this ID</div>';
+                return;
+            }
+
+            detailsDiv.innerHTML = `
+                <div class="customer-card">
+                    <h3 style="color: #667eea; margin-bottom: 15px;">Customer Information</h3>
+                    <div class="customer-info">
+                        <div class="info-item">
+                            <div class="info-label">Customer ID</div>
+                            <div class="info-value">${customer.id}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Name</div>
+                            <div class="info-value">${customer.name}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Phone Number</div>
+                            <div class="info-value">${customer.phone}</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">Date Added</div>
+                            <div class="info-value">${customer.dateAdded}</div>
+                        </div>
+                    </div>
+                    <div class="info-item" style="margin-top: 15px;">
+                        <div class="info-label">Address</div>
+                        <div class="info-value">${customer.address}</div>
+                    </div>
+                    
+                    <div class="id-images">
+                        <div class="id-image-container">
+                            <h4>ID Card - Front</h4>
+                            <img src="${customer.idFront}" alt="ID Front">
+                        </div>
+                        <div class="id-image-container">
+                            <h4>ID Card - Back</h4>
+                            <img src="${customer.idBack}" alt="ID Back">
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-download" onclick="downloadCustomerData('${customer.id}')">
+                        ⬇️ Download Customer Information
+                    </button>
+                </div>
+            `;
+        }
+
+        function downloadCustomerData(customerId) {
+            const customer = customers[customerId];
+            
+            const content = `
+CUSTOMER INFORMATION
+=====================
+
+Customer ID: ${customer.id}
+Name: ${customer.name}
+Phone Number: ${customer.phone}
+Address: ${customer.address}
+Date Added: ${customer.dateAdded}
+
+ID Card Front Image: [Image data included in file]
+ID Card Back Image: [Image data included in file]
+
+Note: ID card images are embedded as base64 data in this file.
+
+Front Image Data:
+${customer.idFront}
+
+Back Image Data:
+${customer.idBack}
+            `;
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Customer_${customer.id}_${customer.name.replace(/\s+/g, '_')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+    </script>
+</body>
+</html>
